@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeHub · 动漫世界</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">▶</div>
+                <span class="logo-text">AnimeHub</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">首页</a></li>
+                <li><a href="#hot">热门</a></li>
+                <li><a href="#new">新番</a></li>
+                <li><a href="#ranking">排行</a></li>
+                <li><a href="#classics">经典</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="搜索动漫..." id="searchInput">
+                    <button onclick="doSearch()">🔍</button>
+                </div>
+                <button class="btn-login">登录</button>
+                <button class="btn-vip">👑 VIP</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="carousel-track" id="carouselTrack">
+            <div class="slide">
+                <div class="slide-bg"></div>
+                <div class="slide-content">
+                    <span class="slide-badge">🔥 今日推荐</span>
+                    <h1>进击的巨人：最终季</h1>
+                    <p class="slide-desc">人类终于揭开了墙外的真相，自由之翼在风中翱翔。这部震撼全球的史诗之作，带你见证最终的决战。</p>
+                    <div class="slide-meta"><span>⭐ 9.9分</span><span>📺 全87集</span><span>🏷️ 动作 / 奇幻 / 剧情</span></div>
+                    <div class="slide-actions">
+                        <button class="btn-play" onclick="openModal('进击的巨人：最终季','人类终于揭开了墙外的真相，自由之翼在风中翱翔。这部震撼全球的史诗之作，带你见证最终的决战。')"><span>▶</span> 立即观看</button>
+                        <button class="btn-detail">详情</button>
+                        <button class="btn-collect">☆ 收藏</button>
+                    </div>
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg"></div>
+                <div class="slide-content">
+                    <span class="slide-badge">💕 人气新作</span>
+                    <h1>咒术回战：涩谷事变</h1>
+                    <p class="slide-desc">东京涩谷，一场前所未有的诅咒战争爆发。虎杖悠仁与伙伴们将面临最残酷的挑战，每一刻都扣人心弦。</p>
+                    <div class="slide-meta"><span>⭐ 9.7分</span><span>📺 全47集</span><span>🏷️ 动作 / 超自然 / 热血</span></div>
+                    <div class="slide-actions">
+                        <button class="btn-play" onclick="openModal('咒术回战：涩谷事变','东京涩谷，一场前所未有的诅咒战争爆发。虎杖悠仁与伙伴们将面临最残酷的挑战。')"><span>▶</span> 立即观看</button>
+                        <button class="btn-detail">详情</button>
+                        <button class="btn-collect">☆ 收藏</button>
+                    </div>
+                </div>
+            </div>
+            <div class="slide">
+                <div class="slide-bg"></div>
+                <div class="slide-content">
+                    <span class="slide-badge">🚀 科幻巨制</span>
+                    <h1>电锯人：蕾塞篇</h1>
+                    <p class="slide-desc">恶魔猎人电次迎来了全新的篇章。在爱与背叛交织的故事中，他将做出怎样艰难的选择？</p>
+                    <div class="slide-meta"><span>⭐ 9.5分</span><span>📺 全12集</span><span>🏷️ 动作 / 科幻 / 黑暗</span></div>
+                    <div class="slide-actions">
+                        <button class="btn-play" onclick="openModal('电锯人：蕾塞篇','恶魔猎人电次迎来了全新的篇章。在爱与背叛交织的故事中，他将做出怎样艰难的选择？')"><span>▶</span> 立即观看</button>
+                        <button class="btn-detail">详情</button>
+                        <button class="btn-collect">☆ 收藏</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-dots" id="carouselDots">
+            <div class="dot active" data-index="0"></div>
+            <div class="dot" data-index="1"></div>
+            <div class="dot" data-index="2"></div>
+        </div>
+        <div class="carousel-arrows">
+            <button class="arrow-btn" onclick="prevSlide()">▲</button>
+            <button class="arrow-btn" onclick="nextSlide()">▼</button>
+        </div>
+    </section>
+
+    <section class="section" id="hot">
+        <div class="section-header">
+            <h2 class="section-title"><span class="emoji">🔥</span> 热门推荐</h2>
+            <a href="#" class="view-all">查看更多 →</a>
+        </div>
+        <div class="video-grid" id="hotGrid"></div>
+    </section>
+
+    <section class="section" id="new" style="background:var(--bg2)">
+        <div class="section-header">
+            <h2 class="section-title"><span class="emoji">🆕</span> 本季新番</h2>
+            <div class="tab-bar">
+                <button class="tab-btn active" data-day="all">全部</button>
+                <button class="tab-btn" data-day="mon">周一</button>
+                <button class="tab-btn" data-day="tue">周二</button>
+                <button class="tab-btn" data-day="wed">周三</button>
+                <button class="tab-btn" data-day="thu">周四</button>
+                <button class="tab-btn" data-day="fri">周五</button>
+                <button class="tab-btn" data-day="sat">周六</button>
+                <button class="tab-btn" data-day="sun">周日</button>
+            </div>
+        </div>
+        <div class="schedule-row" id="scheduleRow"></div>
+    </section>
+
+    <section class="section" id="ranking">
+        <div class="section-header">
+            <h2 class="section-title"><span class="emoji">🏆</span> 全站排行榜</h2>
+            <div class="rank-tabs">
+                <button class="tab-btn active" data-rank="week">周榜</button>
+                <button class="tab-btn" data-rank="month">月榜</button>
+                <button class="tab-btn" data-rank="total">总榜</button>
+            </div>
+        </div>
+        <div class="ranking-list" id="rankingList"></div>
+    </section>
+
+    <section class="section" id="classics" style="background:var(--bg2)">
+        <div class="section-header">
+            <h2 class="section-title"><span class="emoji">⭐</span> 经典回顾</h2>
+            <a href="#" class="view-all">更多经典 →</a>
+        </div>
+        <div class="video-grid" id="classicGrid"></div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon">▶</div>
+                    <span class="logo-text">AnimeHub</span>
+                </a>
+                <p>你的专属动漫视频平台<br>海量高清资源，实时更新</p>
+            </div>
+            <div class="footer-nav">
+                <div class="footer-col">
+                    <h4>导航</h4>
+                    <a href="#home">首页</a><a href="#hot">热门</a><a href="#new">新番</a><a href="#ranking">排行</a>
+                </div>
+                <div class="footer-col">
+                    <h4>分类</h4>
+                    <a href="#">热血</a><a href="#">恋爱</a><a href="#">奇幻</a><a href="#">科幻</a><a href="#">治愈</a>
+                </div>
+                <div class="footer-col">
+                    <h4>帮助</h4>
+                    <a href="#">常见问题</a><a href="#">意见反馈</a><a href="#">隐私政策</a><a href="#">用户协议</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2025 AnimeHub. All rights reserved. Made with ❤️ for anime fans.</div>
+    </footer>
+
+    <button class="back-top" id="backTop" onclick="window.scrollTo({top:0})">↑</button>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div class="modal-player">
+                <div class="play-big">▶</div>
+            </div>
+            <div class="modal-info">
+                <h2 id="modalTitle">—</h2>
+                <p id="modalDesc">—</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="anim.js"></script>
+</body>
+</html>
